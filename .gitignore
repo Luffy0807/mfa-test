@@ -20,3 +20,9 @@ persistent/
 *.swo
 *~
 .DS_Store
+
+# allow example env in repo
+!.env.example
+
+# allow example env in repo
+!.env.example
