@@ -1,0 +1,22 @@
+# secrets
+.env
+*.env
+.env.*
+**/.env
+
+# local data / volumes / backups
+pi-data/
+persistent/
+**/persistent/
+**/pi-data/
+*.sqlite
+*.tgz
+*.tar.gz
+*.bak
+*.log
+
+# editor stuff
+*.swp
+*.swo
+*~
+.DS_Store
