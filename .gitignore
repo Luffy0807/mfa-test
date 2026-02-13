@@ -4,12 +4,14 @@
 .env.*
 **/.env
 
-# local data / volumes / backups
-pi-data/
+# local data / volumes
 persistent/
 **/persistent/
+pi-data/
 **/pi-data/
 *.sqlite
+
+# backups/logs
 *.tgz
 *.tar.gz
 *.bak
@@ -21,8 +23,5 @@ persistent/
 *~
 .DS_Store
 
-# allow example env in repo
-!.env.example
-
-# allow example env in repo
+# allow example env
 !.env.example

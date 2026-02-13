@@ -1,22 +1,18 @@
 services:
   privacyidea:
-    image: gpappsoft/privacyidea-docker:3.12.2
+    build: .
+    image: privacyidea-custom:3.12.2
     container_name: privacyidea
     restart: unless-stopped
-
     ports:
       - "8080:8080"
-
     env_file:
       - .env
-
     environment:
       PI_ADDRESS: "0.0.0.0"
       PI_PORT: "8080"
-
-      # tells privacyIDEA to read THIS config file (highest priority)
+      TG_BOT_TOKEN: "${TG_BOT_TOKEN}"
       PRIVACYIDEA_CONFIGFILE: "/privacyidea/etc/persistent/pi.cfg"
-
     volumes:
       - /opt/vpn-mfa/persistent:/privacyidea/etc/persistent:rw
-
+      - ./scripts:/etc/privacyidea/scripts:ro
