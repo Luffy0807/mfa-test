@@ -1,10 +1,45 @@
-# mfa (privacyIDEA in Docker)
-# Structure
-- docker-compose.yml
-- Dockerfile (adds curl to base image)
-- scripts/tg_send.sh (ScriptSMSProvider sender)
-- /opt/vpn-mfa/persistent (bind-mounted, NOT in git)
+# MFA Service
+Минимальный проект для запуска MFA-сервиса в Docker.
+Состояние хранится вне контейнера (persistent), доставка кодов подключается через Script Provider (скрипты в ./scripts).
+# Что внутри
+- docker-compose.yml 
+- Dockerfile — сборка кастомного образа
+- scripts/ — скрипты провайдера доставки
+- .env.example — пример переменных окружения
+- persistent/ — каталог состояния 
 
-# Run
-1) Copy `.env.example` -> `.env` and fill secrets
-2) `docker compose up -d`
+## Быстрый старт
+ Скопировать env:
+   - создать файл .env на основе .env.example
+   - заполнить значения (секреты/ключи/порты)
+
+ Подготовить состояние:
+   - создать каталог persistent/
+   - убедиться, что контейнер может писать в него
+
+ Запуск:
+   - docker compose build
+   - docker compose up -d
+
+ Проверка:
+   - контейнер в статусе Up
+   - веб-интерфейс открывается
+   - сервис читает конфиг из persistent (видно в логах)
+
+## Подключение внешнего каталога пользователей
+Настраивается в веб-интерфейсе:
+- создать LDAP resolver (URI/BaseDN/bind)
+- настроить фильтр поиска пользователей и атрибут логина
+- создать realm/domain и привязать resolver
+
+## Подключение доставки кодов через Script Provider
+ Скрипты лежат в ./scripts и монтируются в контейнер
+ В конфиге сервиса указать директорию Script Provider
+ В UI создать gateway типа Script и привязать к нему нужный скрипт
+
+Ожидаемое поведение скрипта:
+- первый аргумент: идентификатор получателя
+- текст берется из stdin
+- выход 0 = успех, иначе ошибка
+
+
